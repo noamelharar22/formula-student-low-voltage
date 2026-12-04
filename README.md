@@ -7,8 +7,8 @@ team, BIU Racing.
 The files show the team's design work: state-machine logic, subsystem
 interfaces, power-conversion schematics, design reviews and open engineering
 questions. They do not demonstrate completed firmware, a manufactured PCB or
-validated vehicle operation. The PDU PCB layout is included as native Altium
-files; no fabrication or test results are included.
+validated vehicle operation. The PDU schematic and PCB layout are included as
+native Altium files; no fabrication or test results are included.
 
 **How to read this repository:** where documents disagree, the most recent
 one is the current design. Each section below states the current design first,
@@ -75,28 +75,11 @@ current competition rules or proof of acoustic compliance.
 
 ## Power Distribution Unit
 
-### Current design (latest review: November 16, 2026)
+### 24 V to 19 V converter board (V3, December 2, 2026)
 
-The PDU takes a 24 V input and steps it down through cascaded buck converters:
-
-**24 V → 12 V → 5 V → 3.3 V**
-
-It includes fused branches, controlled loads, and converter enable and
-power-good signals. The 5 V to 3.3 V stage uses the **Renesas ISL85410FRZ**.
-
-The November 16 review concluded that the 5 V to 3.3 V schematic **needs
-changes** before layout:
-
-| Topic | Required change | Status |
-| --- | --- | --- |
-| Output capacitors | Evaluate increasing them from 2 to 7 | Open |
-| Power-good (PG) | Fix the PG connections in the schematic | Open |
-| Enable (EN) | Remove the connection to the VCU; align with the other converter boards | Open |
-
-### 24 V to 19 V converter PCB (layout V3, December 2, 2026)
-
-A four-layer Altium layout of a 24 V to 19 V buck converter board with five
-fused 19 V outputs. Facts below are read from the layout file.
+A buck converter board that takes 24 V and supplies 19 V through five fused
+outputs. The schematic and the four-layer PCB layout are included as native
+Altium files. Facts below are read from those files.
 
 | Item | Value |
 | --- | --- |
@@ -111,37 +94,50 @@ fused 19 V outputs. Facts below are read from the layout file.
 | Board | About 70 × 42 mm; 4 copper layers (Top, GND1, GND2, Bottom); all parts on the top side |
 
 With the ISL85410's 0.6 V feedback reference, this divider gives a nominal
-output of about 19.1 V. That is a calculation, not a measurement.
+output of about 19.1 V. That is a calculation, not a measurement. No
+fabrication or test results are included.
 
-Not included: the schematic (`24to19.SchDoc`) and component libraries that the
-project file lists, so the project opens with those documents missing. The
-`.PcbDoc` opens on its own in Altium Designer.
+Not included: the component libraries and simulation model that the project
+file lists. The schematic and PCB files open in Altium Designer without them.
 
-### PDU files, newest first
+#### Schematic
 
-| Date | File | Status |
+![24 V to 19 V schematic](PDU/images/PDU_24to19_Schematic.png)
+
+#### PCB layout
+
+Top layer (copper, solder mask and silkscreen):
+
+![24 V to 19 V PCB, top layer](PDU/images/PDU_24to19_PCB_Top.png)
+
+| Inner GND plane | Bottom layer (mirrored) |
+| --- | --- |
+| ![Inner GND plane](PDU/images/PDU_24to19_PCB_Inner_GND.png) | ![Bottom layer](PDU/images/PDU_24to19_PCB_Bottom.png) |
+
+The images were rendered from the Altium files with open-source tools, not
+exported from Altium, so small graphic details may differ from Altium's view.
+The Altium files are the reference.
+
+### PDU files
+
+| Date | File | Description |
 | --- | --- | --- |
-| 2026-12-02 | [PCB_24to19_PDU.PcbDoc](PDU/altium/PCB_24to19_PDU.PcbDoc) | **Current.** Altium PCB layout V3, 24 V to 19 V board |
-| 2026-12-02 | [PDU_24to19.PrjPcb](PDU/altium/PDU_24to19.PrjPcb) | Altium project file for the 24 V to 19 V board |
-| 2026-11-16 | [PDU_PDR_5V_to_3V3.pdf](PDU/docs/PDU_PDR_5V_to_3V3.pdf) | **Current.** Design review and required changes |
-| 2026-11-15 | [PDU_5V_to_3V3_Engineering_Review_2026-11-15.pdf](PDU/docs/PDU_5V_to_3V3_Engineering_Review_2026-11-15.pdf) | Calculations for schematic rev 0.1; predates the review changes |
-| 2026-11-15 | [PDU_5V_to_3V3_Schematic_Explanation_2026-11-15.pdf](PDU/docs/PDU_5V_to_3V3_Schematic_Explanation_2026-11-15.pdf) | Explains schematic rev 0.1; predates the review changes |
-| 2026-11-15 | [PDU_5V_to_3V3_Schematic_v0.1_2026-11-15.png](PDU/images/PDU_5V_to_3V3_Schematic_v0.1_2026-11-15.png) | Schematic rev 0.1, before the review changes |
-| 2026-11-02 | [PDU_Framework.pdf](PDU/docs/PDU_Framework.pdf) | **Current** system purpose and architecture |
-| 2026-10-26 | [PDU_Block_Diagram.drawio](PDU/docs/PDU_Block_Diagram.drawio) | **Current** editable block diagram |
-
-![5 V to 3.3 V schematic, rev 0.1 (before review changes)](PDU/images/PDU_5V_to_3V3_Schematic_v0.1_2026-11-15.png)
+| 2026-12-02 | [24to19.SchDoc](PDU/altium/24to19.SchDoc) | Altium schematic |
+| 2026-12-02 | [PCB_24to19_PDU.PcbDoc](PDU/altium/PCB_24to19_PDU.PcbDoc) | Altium PCB layout V3 |
+| 2026-12-02 | [PDU_24to19.PrjPcb](PDU/altium/PDU_24to19.PrjPcb) | Altium project file |
+| 2026-12-02 | [PDU/images/](PDU/images) | Schematic and PCB layer images |
 
 ## Files and tools
 
 - `.drawio`: editable diagrams for diagrams.net.
 - `.pdf`: all documents and the presentation, viewable directly on GitHub.
-- `.PcbDoc` / `.PrjPcb`: Altium Designer PCB layout and project file. GitHub
-  cannot preview them; download and open them in Altium Designer.
+- `.SchDoc` / `.PcbDoc` / `.PrjPcb`: Altium Designer schematic, PCB layout and
+  project file. GitHub cannot preview them; download and open them in Altium
+  Designer, or see the PNG images in `PDU/images/`.
 - `_archive` in a filename marks material from the team's RTD archive folder.
 - Most original documents are in Hebrew.
 
-This package contains documentation, schematic images and the Altium layout of
+This package contains RTD documentation and the Altium schematic and layout of
 the 24 V to 19 V PDU board. It does not contain executable MCU/CAN firmware. See
 [DOCUMENT_INDEX.md](DOCUMENT_INDEX.md) for revision notes.
 
