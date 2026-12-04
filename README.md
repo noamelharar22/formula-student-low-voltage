@@ -7,7 +7,8 @@ team, BIU Racing.
 The files show the team's design work: state-machine logic, subsystem
 interfaces, power-conversion schematics, design reviews and open engineering
 questions. They do not demonstrate completed firmware, a manufactured PCB or
-validated vehicle operation.
+validated vehicle operation. The PDU PCB layout is included as native Altium
+files; no fabrication or test results are included.
 
 **How to read this repository:** where documents disagree, the most recent
 one is the current design. Each section below states the current design first,
@@ -19,6 +20,8 @@ history.
 - Led the collaborative FSM and block-diagram design.
 - Participated in the team's shared requirements definition and component
   selection.
+- PCB layout of the 24 V to 19 V PDU converter board, as part of a five-member
+  team credited on the board's silkscreen.
 
 The electrical schematics and engineering documents are team work, not a claim
 of sole authorship. Firmware and testing are handled by a different team; they
@@ -90,10 +93,36 @@ changes** before layout:
 | Power-good (PG) | Fix the PG connections in the schematic | Open |
 | Enable (EN) | Remove the connection to the VCU; align with the other converter boards | Open |
 
+### 24 V to 19 V converter PCB (layout V3, December 2, 2026)
+
+A four-layer Altium layout of a 24 V to 19 V buck converter board with five
+fused 19 V outputs. Facts below are read from the layout file.
+
+| Item | Value |
+| --- | --- |
+| Controller | Renesas ISL85410FRZ synchronous buck (U1) |
+| Inductor | 22 µH shielded, 3 A rated (L1) |
+| Output setting | Feedback divider 90.9 kΩ / 2.94 kΩ, 0.1 % resistors |
+| Input | J1, 2-pin 3.0 mm header, marked "Input 24V" |
+| Input capacitors | 2 × 10 µF, 50 V, X7R, 1210 |
+| Output capacitors | 7 × 10 µF, 50 V, X7R, 1210 |
+| Outputs | J2, Molex Micro-Fit 3.0 2×5 right-angle, marked "Output 19V"; five branches, each with a 1 A fuse (F1-F5) |
+| Test points | VIN, VOUT, GND, PHASE, SYNC, SHDN |
+| Board | About 70 × 42 mm; 4 copper layers (Top, GND1, GND2, Bottom); all parts on the top side |
+
+With the ISL85410's 0.6 V feedback reference, this divider gives a nominal
+output of about 19.1 V. That is a calculation, not a measurement.
+
+Not included: the schematic (`24to19.SchDoc`) and component libraries that the
+project file lists, so the project opens with those documents missing. The
+`.PcbDoc` opens on its own in Altium Designer.
+
 ### PDU files, newest first
 
 | Date | File | Status |
 | --- | --- | --- |
+| 2026-12-02 | [PCB_24to19_PDU.PcbDoc](PDU/altium/PCB_24to19_PDU.PcbDoc) | **Current.** Altium PCB layout V3, 24 V to 19 V board |
+| 2026-12-02 | [PDU_24to19.PrjPcb](PDU/altium/PDU_24to19.PrjPcb) | Altium project file for the 24 V to 19 V board |
 | 2026-11-16 | [PDU_PDR_5V_to_3V3.pdf](PDU/docs/PDU_PDR_5V_to_3V3.pdf) | **Current.** Design review and required changes |
 | 2026-11-15 | [PDU_5V_to_3V3_Engineering_Review_2026-11-15.pdf](PDU/docs/PDU_5V_to_3V3_Engineering_Review_2026-11-15.pdf) | Calculations for schematic rev 0.1; predates the review changes |
 | 2026-11-15 | [PDU_5V_to_3V3_Schematic_Explanation_2026-11-15.pdf](PDU/docs/PDU_5V_to_3V3_Schematic_Explanation_2026-11-15.pdf) | Explains schematic rev 0.1; predates the review changes |
@@ -107,11 +136,13 @@ changes** before layout:
 
 - `.drawio`: editable diagrams for diagrams.net.
 - `.pdf`: all documents and the presentation, viewable directly on GitHub.
+- `.PcbDoc` / `.PrjPcb`: Altium Designer PCB layout and project file. GitHub
+  cannot preview them; download and open them in Altium Designer.
 - `_archive` in a filename marks material from the team's RTD archive folder.
 - Most original documents are in Hebrew.
 
-This package contains documentation and schematic images, not native Altium
-PCB project files or executable MCU/CAN firmware. See
+This package contains documentation, schematic images and the Altium layout of
+the 24 V to 19 V PDU board. It does not contain executable MCU/CAN firmware. See
 [DOCUMENT_INDEX.md](DOCUMENT_INDEX.md) for revision notes.
 
 ## Scope
