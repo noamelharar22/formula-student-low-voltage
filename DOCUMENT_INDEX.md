@@ -34,7 +34,8 @@ date is the current design. Older documents are kept as design history.
 | 2026-12-02 | `24to19.SchDoc` | **Current.** Altium schematic of the 24 V → 19 V board. |
 | 2026-12-02 | `PCB_24to19_PDU.PcbDoc` | **Current.** Altium PCB layout V3: ISL85410FRZ, five 1 A fused outputs, 4 layers. No fabrication or test results included. |
 | 2026-12-02 | `PDU_24to19.PrjPcb` | Altium project file. Lists libraries and a simulation model that are not included. |
-| 2026-12-02 | `PDU/images/*.png` | Schematic and PCB layer images, rendered from the Altium files with open-source tools (not Altium exports). |
+| 2026-12-02 | `PDU_24to19_PCB_3D.png` | 3D view of the PCB from Altium Designer. The silkscreen names in the screenshot were replaced with T.O.Y.T / Noam E, matching the PCB file. |
+| 2026-12-02 | Other `PDU/images/*.png` | Schematic and PCB layer images, rendered from the Altium files with open-source tools (not Altium exports). |
 
 Earlier PDU documents (the 5 V → 3.3 V stage, the PDU framework and the
 24 V → 12 V → 5 V → 3.3 V block diagram) were removed on December 4, 2026 as

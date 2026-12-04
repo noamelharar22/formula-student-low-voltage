@@ -106,6 +106,10 @@ file lists. The schematic and PCB files open in Altium Designer without them.
 
 #### PCB layout
 
+3D view from Altium Designer:
+
+![24 V to 19 V PCB, 3D view](PDU/images/PDU_24to19_PCB_3D.png)
+
 Top layer (copper, solder mask and silkscreen):
 
 ![24 V to 19 V PCB, top layer](PDU/images/PDU_24to19_PCB_Top.png)
@@ -114,8 +118,8 @@ Top layer (copper, solder mask and silkscreen):
 | --- | --- |
 | ![Inner GND plane](PDU/images/PDU_24to19_PCB_Inner_GND.png) | ![Bottom layer](PDU/images/PDU_24to19_PCB_Bottom.png) |
 
-The images were rendered from the Altium files with open-source tools, not
-exported from Altium, so small graphic details may differ from Altium's view.
+The schematic and layer images were rendered from the Altium files with
+open-source tools, not exported from Altium, so small graphic details may differ from Altium's view.
 The Altium files are the reference.
 
 ### PDU files
